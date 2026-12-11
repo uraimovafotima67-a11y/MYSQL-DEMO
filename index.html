@@ -1,50 +1,90 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MySQL demo</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
-    input { padding: 8px; width: 60%; }
-    button { padding: 8px 14px; }
-    li { margin: 6px 0; }
-    small { color: #666; }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf5ff">
+  <meta name="description" content="Kitobsevarlar uchun iliq va zamonaviy kitobxonlar hamjamiyati.">
+  <title>Salom, kitobxonlar!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Ismingizni qoldiring</h1>
-  <input id="name" placeholder="Ism" maxlength="100">
-  <button onclick="add()">Saqlash</button>
-  <ul id="list"></ul>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span><span>kitob<span class="brand-light">xonlar</span></span></a>
+    <nav><a href="#ulashish">Fikringizni ulashing</a><a href="#hamjamiyat">Hamjamiyat</a></nav>
+    <a class="top-cta" href="#ulashish">Kitob qo‘shish <span>↗</span></a>
+  </header>
 
-<script>
-const API = "/.netlify/functions/api";
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> KITOBSEVARLAR MASKANI</div>
+        <h1>Har bir kitob —<br><em>yangi bir olam.</em></h1>
+        <p class="hero-text">O‘qiganlaringiz, sevgan qahramonlaringiz va sizda qolgan taassurotlar bilan bo‘lishing. Bu yerda har bir kitobxonning hikoyasi qadrli.</p>
+        <div class="hero-actions"><a class="primary-btn" href="#ulashish">O‘z fikrimni yozaman <span>↗</span></a><a class="text-link" href="#hamjamiyat">Kitobxonlarni ko‘rish ↓</a></div>
+        <div class="hero-note"><span class="mini-avatars"><i>F</i><i>K</i><i>M</i></span><span>Kitoblar haqida samimiy suhbatlar</span></div>
+      </div>
+      <div class="hero-art" aria-label="Kitoblar tasviri">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="spark spark-a">✳</div><div class="spark spark-b">✦</div>
+        <div class="book book-back"><span>HAYOT</span><b>—</b><small>har bir sahifada</small></div>
+        <div class="book book-front"><span>O‘QISH</span><b>OLAMI</b><small>o‘zingizni toping</small><i>✿</i></div>
+        <div class="art-caption">“Yaxshi kitob —<br>yaxshi hamroh.”</div>
+      </div>
+    </section>
 
-async function load() {
-  const rows = await (await fetch(API)).json();
-  const ul = document.getElementById("list");
-  ul.innerHTML = "";
-  rows.forEach(r => {
-    const li = document.createElement("li");
-    li.textContent = r.name + " ";
-    const s = document.createElement("small");
-    s.textContent = "(" + new Date(r.created_at).toLocaleString() + ")";
-    li.appendChild(s);
-    ul.appendChild(li);
-  });
-}
+    <section class="intro-strip">
+      <div><span class="strip-number">01</span><b>O‘qing.</b><small>Yangi olamlarni kashf eting.</small></div>
+      <div><span class="strip-number">02</span><b>Ulashing.</b><small>Taassurotlaringizni yozib qoldiring.</small></div>
+      <div><span class="strip-number">03</span><b>Ilhom oling.</b><small>Boshqa kitobxonlarni kashf eting.</small></div>
+    </section>
 
-async function add() {
-  const input = document.getElementById("name");
-  const name = input.value.trim();
-  if (!name) return;
-  await fetch(API, { method: "POST", body: JSON.stringify({ name }) });
-  input.value = "";
-  load();
-}
+    <section class="share-section" id="ulashish">
+      <div class="section-heading">
+        <div><div class="eyebrow">SIZNING NAVBATINGIZ</div><h2>Kitob hikoyangizni <em>yozing.</em></h2></div>
+        <p>Bir necha satr ham kimnidir yangi kitobni o‘qishga ilhomlantirishi mumkin.</p>
+      </div>
+      <div class="form-card">
+        <div class="form-side"><span class="side-icon">✿</span><h3>Har bir fikr<br>ilhom ulashadi.</h3><p>O‘zingiz yoqtirgan kitob haqida yozing. Boshqa kitobxonlar ham sizning tavsiyangizni ko‘rishadi.</p><div class="side-bottom">READ · SHARE · INSPIRE</div></div>
+        <form id="bookForm" class="book-form">
+          <label for="readerName">Ismingiz</label>
+          <input id="readerName" name="name" maxlength="60" placeholder="Ismingizni kiriting" required>
+          <label for="favoriteBook">O‘zingiz yoqtirgan kitobingiz</label>
+          <input id="favoriteBook" name="favoriteBook" maxlength="140" placeholder="Masalan: O‘tkan kunlar" required>
+          <label for="lastBook">Oxirgi o‘qigan kitobingiz</label>
+          <input id="lastBook" name="lastBook" maxlength="140" placeholder="Yaqinda qaysi kitobni o‘qidingiz?" required>
+          <label for="thoughts">Kitob haqida fikringiz <span>(ixtiyoriy)</span></label>
+          <textarea id="thoughts" name="thoughts" rows="3" maxlength="600" placeholder="Sizga nimasi yoqdi? Boshqalarga tavsiya qilasizmi?"></textarea>
+          <button class="primary-btn submit-btn" type="submit">Ulashish <span>↗</span></button>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+      </div>
+    </section>
 
-load();
-</script>
+    <section class="community" id="hamjamiyat">
+      <div class="section-heading community-heading">
+        <div><div class="eyebrow">BIZNING HAMJAMIYAT</div><h2>Kitobxonlar <em>fikrlari.</em></h2></div>
+        <span class="live-label"><i></i> Yangi ulashuvlar</span>
+      </div>
+      <div id="booksList" class="books-grid">
+        <div class="empty-state">Kitobxonlar fikrlari yuklanmoqda...</div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="#"><span class="brand-mark">✦</span><span>kitob<span class="brand-light">xonlar</span></span></a>
+    <p>Kitoblar bizni birlashtiradi. <span>✿</span></p>
+    <div class="author-credit">
+      <span class="author-label">LOYIHA MUALLIFI</span>
+      <strong>Uraimova Fotima</strong>
+      <a href="https://fotima-cv.vercel.app/index.html" target="_blank" rel="noopener noreferrer">Shaxsiy portfolio va CV <span>↗</span></a>
+    </div>
+    <small>© 2026 Salom, kitobxonlar!</small>
+  </footer>
+  <script src="app.js"></script>
 </body>
 </html>
