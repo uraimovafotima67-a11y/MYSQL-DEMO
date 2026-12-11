@@ -1,8 +1,9 @@
 {
-  "name": "mysql-demo",
+  "name": "salom-kitobxonlar",
   "version": "1.0.0",
   "private": true,
+  "description": "Kitobxonlar hamjamiyati",
   "dependencies": {
-    "mysql2": "^3.11.0"
+    "mysql2": "^3.14.0"
   }
 }
